@@ -29,3 +29,11 @@ migrate_working_dir/
 .flutter-plugins-dependencies
 /build/
 /coverage/
+
+# GeoNames raw inputs (too large for git; keep locally)
+assets/geonames/raw/*.txt
+assets/geonames/raw/*.zip
+assets/geonames/raw/*.gz
+
+# Allow tiny sample files if needed
+!assets/geonames/raw/*_sample.txt
