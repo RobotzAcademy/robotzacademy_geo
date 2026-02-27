@@ -19,14 +19,10 @@ abstract class GeoProcessedLoader {
   Future<List<AdminLevel2>> loadDistricts(
     String countryCode,
     String stateCode,
-  ) =>
-      throw UnimplementedError();
+  ) => throw UnimplementedError();
 
   /// Loads cities for a state.
-  Future<List<City>> loadCities(
-    String countryCode,
-    String stateCode,
-  ) =>
+  Future<List<City>> loadCities(String countryCode, String stateCode) =>
       throw UnimplementedError();
 
   /// Loads postal codes for a country.

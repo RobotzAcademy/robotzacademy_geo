@@ -14,7 +14,7 @@ dependencies:
 dev_dependencies:
   flutter_test:
     sdk: flutter
-  flutter_lints: ^5.0.0
+  flutter_lints: ^6.0.0
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
@@ -22,8 +22,9 @@ dev_dependencies:
 # The following section is specific to Flutter packages.
 flutter:
   assets:
-    - assets/geonames/raw/
     - assets/geonames/processed/
+    - assets/geonames/processed/cities_by_admin1/
+    - assets/geonames/processed/postal_by_admin1/
 
   # To add assets to your package, add an assets section, like this:
   # assets:

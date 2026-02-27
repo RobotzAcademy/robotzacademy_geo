@@ -1,70 +1,70 @@
-import 'geo_location.dart';
-
-/// City-level location record.
+/// City entry from processed GeoNames city shards.
 class City {
-  /// Country code this city belongs to.
-  final String? countryCode;
+  /// GeoNames numeric id.
+  final int id;
 
-  /// Parent state or province code.
-  final String? stateCode;
+  /// Display name.
+  final String name;
 
-  /// Parent district/county code when available.
-  final String? districtCode;
+  /// Latitude.
+  final double lat;
 
-  /// City display name.
-  final String? name;
+  /// Longitude.
+  final double lon;
 
-  /// ASCII-safe variant of [name].
-  final String? asciiName;
+  /// Country ISO2 code.
+  final String countryIso2;
 
-  /// GeoNames identifier when available.
-  final int? geonameId;
+  /// Parent admin1 code in `<ISO2>.<ADMIN1>` form.
+  final String admin1Code;
 
-  /// Population count.
-  final int? population;
+  /// Optional parent admin2 code in `<ISO2>.<ADMIN1>.<ADMIN2>` form.
+  final String? admin2Code;
 
-  /// City coordinates.
-  final GeoLocation? location;
+  /// Time zone id.
+  final String? tz;
 
-  /// Creates a city model.
+  /// Creates an immutable city entry.
   const City({
-    this.countryCode,
-    this.stateCode,
-    this.districtCode,
-    this.name,
-    this.asciiName,
-    this.geonameId,
-    this.population,
-    this.location,
+    required this.id,
+    required this.name,
+    required this.lat,
+    required this.lon,
+    required this.countryIso2,
+    required this.admin1Code,
+    this.admin2Code,
+    this.tz,
   });
 
-  /// Builds a [City] from a key-value map.
+  /// Builds [City] from a JSON map.
   factory City.fromMap(Map<String, dynamic> map) {
     return City(
-      countryCode: map['countryCode'] as String?,
-      stateCode: map['stateCode'] as String?,
-      districtCode: map['districtCode'] as String?,
-      name: map['name'] as String?,
-      asciiName: map['asciiName'] as String?,
-      geonameId: map['geonameId'] as int?,
-      population: map['population'] as int?,
-      location: map['location'] is Map<String, dynamic>
-          ? GeoLocation.fromMap(map['location'] as Map<String, dynamic>)
-          : null,
+      id: map['id'] as int? ?? 0,
+      name: (map['name'] as String? ?? '').trim(),
+      lat: (map['lat'] as num?)?.toDouble() ?? 0,
+      lon: (map['lon'] as num?)?.toDouble() ?? 0,
+      countryIso2: (map['countryIso2'] as String? ?? '').trim(),
+      admin1Code: (map['admin1Code'] as String? ?? '').trim(),
+      admin2Code: (map['admin2Code'] as String?)?.trim().isEmpty ?? true
+          ? null
+          : (map['admin2Code'] as String?)?.trim(),
+      tz: (map['tz'] as String?)?.trim().isEmpty ?? true
+          ? null
+          : (map['tz'] as String?)?.trim(),
     );
   }
 
-  /// Converts this model to a map.
+  /// Converts [City] to JSON-ready map.
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'countryCode': countryCode,
-      'stateCode': stateCode,
-      'districtCode': districtCode,
+      'id': id,
       'name': name,
-      'asciiName': asciiName,
-      'geonameId': geonameId,
-      'population': population,
-      'location': location?.toMap(),
+      'lat': lat,
+      'lon': lon,
+      'countryIso2': countryIso2,
+      'admin1Code': admin1Code,
+      'admin2Code': admin2Code,
+      'tz': tz,
     };
   }
 }

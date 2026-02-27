@@ -1,39 +1,37 @@
-import '../models/admin_level1.dart';
-import '../models/admin_level2.dart';
+import '../models/admin1.dart';
+import '../models/admin2.dart';
 import '../models/city.dart';
 import '../models/country.dart';
+import '../models/postal_entry.dart';
 
-/// Public package facade for geo dataset access operations.
-class GeoRepository {
-  /// Creates a repository instance.
-  const GeoRepository();
+/// Public query contract for processed GeoNames datasets.
+abstract class GeoRepository {
+  /// Returns all countries.
+  Future<List<Country>> getCountries();
 
-  /// Returns all supported countries.
-  Future<List<Country>> getCountries() => throw UnimplementedError();
+  /// Returns first-level admin regions for [countryIso2].
+  Future<List<Admin1>> getAdmin1OfCountry(String countryIso2);
 
-  /// Returns states for a country code.
-  Future<List<AdminLevel1>> getStates(String countryCode) =>
-      throw UnimplementedError();
+  /// Returns second-level admin regions for [admin1Code].
+  Future<List<Admin2>> getAdmin2OfAdmin1(String admin1Code);
 
-  /// Returns districts for a state.
-  Future<List<AdminLevel2>> getDistricts(
-    String countryCode,
-    String stateCode,
-  ) =>
-      throw UnimplementedError();
-
-  /// Searches cities within a state by query text.
+  /// Searches cities by [query] inside a specific admin1 shard.
   Future<List<City>> searchCities({
-    required String countryCode,
-    required String stateCode,
+    required String admin1Code,
     required String query,
-  }) =>
-      throw UnimplementedError();
+    int limit = 30,
+  });
 
-  /// Validates whether a postal code exists within a country.
-  Future<bool> validatePostalCode({
-    required String countryCode,
+  /// Validates [postalCode] against country-level postal regex when available.
+  bool validatePostalCode({
+    required String countryIso2,
     required String postalCode,
-  }) =>
-      throw UnimplementedError();
+  });
+
+  /// Searches postal entries by [query] inside a specific admin1 shard.
+  Future<List<PostalEntry>> searchPostalCodes({
+    required String admin1Code,
+    required String query,
+    int limit = 30,
+  });
 }

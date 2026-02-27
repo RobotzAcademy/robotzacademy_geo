@@ -10,11 +10,7 @@ class GeoLocation {
   final double? accuracyRadiusKm;
 
   /// Creates an immutable geo location model.
-  const GeoLocation({
-    this.latitude,
-    this.longitude,
-    this.accuracyRadiusKm,
-  });
+  const GeoLocation({this.latitude, this.longitude, this.accuracyRadiusKm});
 
   /// Builds a [GeoLocation] from a map.
   factory GeoLocation.fromMap(Map<String, dynamic> map) {

@@ -1,60 +1,70 @@
-/// Immutable country record used by the geo package.
+/// Country metadata parsed from GeoNames `countryInfo.txt`.
 class Country {
-  /// ISO 3166-1 alpha-2 country code (for example: `US`).
-  final String? code;
+  /// ISO 3166-1 alpha-2 code.
+  final String iso2;
 
-  /// ISO 3166-1 alpha-3 country code.
-  final String? iso3Code;
+  /// ISO 3166-1 alpha-3 code.
+  final String iso3;
 
-  /// Human-readable country name.
-  final String? name;
+  /// Display name.
+  final String name;
 
-  /// E.164 phone prefix without the plus symbol.
-  final String? phoneCode;
+  /// Telephone prefix.
+  final String phone;
 
-  /// Primary capital city name.
-  final String? capital;
+  /// Default ISO 4217 currency code.
+  final String currencyCode;
 
-  /// Two-letter continent code.
-  final String? continentCode;
+  /// Optional postal code validation regex.
+  final String? postalCodeRegex;
 
-  /// Default ISO currency code.
-  final String? currencyCode;
+  /// Comma-split language codes supported in the country.
+  final List<String> languages;
 
-  /// Creates a country model.
+  /// Creates an immutable country record.
   const Country({
-    this.code,
-    this.iso3Code,
-    this.name,
-    this.phoneCode,
-    this.capital,
-    this.continentCode,
-    this.currencyCode,
+    required this.iso2,
+    required this.iso3,
+    required this.name,
+    required this.phone,
+    required this.currencyCode,
+    this.postalCodeRegex,
+    required this.languages,
   });
 
-  /// Builds a [Country] from a generic key-value map.
+  /// Builds [Country] from a JSON map.
   factory Country.fromMap(Map<String, dynamic> map) {
+    final languagesValue = map['languages'];
     return Country(
-      code: map['code'] as String?,
-      iso3Code: map['iso3Code'] as String?,
-      name: map['name'] as String?,
-      phoneCode: map['phoneCode'] as String?,
-      capital: map['capital'] as String?,
-      continentCode: map['continentCode'] as String?,
-      currencyCode: map['currencyCode'] as String?,
+      iso2: (map['iso2'] as String? ?? '').trim(),
+      iso3: (map['iso3'] as String? ?? '').trim(),
+      name: (map['name'] as String? ?? '').trim(),
+      phone: (map['phone'] as String? ?? '').trim(),
+      currencyCode: (map['currencyCode'] as String? ?? '').trim(),
+      postalCodeRegex:
+          (map['postalCodeRegex'] as String?)?.trim().isEmpty ?? true
+          ? null
+          : (map['postalCodeRegex'] as String?)?.trim(),
+      languages: languagesValue is List
+          ? languagesValue
+                .whereType<String>()
+                .map((e) => e.trim())
+                .where((e) => e.isNotEmpty)
+                .toList(growable: false)
+          : const <String>[],
     );
   }
 
-  /// Converts this model into a serializable map.
+  /// Converts [Country] to JSON-ready map.
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'code': code,
-      'iso3Code': iso3Code,
+      'iso2': iso2,
+      'iso3': iso3,
       'name': name,
-      'phoneCode': phoneCode,
-      'capital': capital,
-      'continentCode': continentCode,
+      'phone': phone,
       'currencyCode': currencyCode,
+      'postalCodeRegex': postalCodeRegex,
+      'languages': languages,
     };
   }
 }

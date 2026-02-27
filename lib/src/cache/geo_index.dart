@@ -13,6 +13,5 @@ class GeoIndex {
   PostalCode? findPostalCode({
     required String countryCode,
     required String postalCode,
-  }) =>
-      throw UnimplementedError();
+  }) => throw UnimplementedError();
 }
